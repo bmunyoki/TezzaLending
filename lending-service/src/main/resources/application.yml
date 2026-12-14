@@ -1,0 +1,37 @@
+spring:
+  application:
+    name: lending-service
+
+  datasource:
+    url: jdbc:mysql://${DB_HOST:127.0.0.1}:${DB_PORT:3306}/${LENDING_DB:tezza_lending_db}
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
+
+  jpa:
+    open-in-view: false
+
+    hibernate:
+      ddl-auto: validate
+
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+  mvc:
+    problemdetails:
+      enabled: true
+
+server:
+  port: ${LENDING_PORT:8080}
+
+app:
+  timezone: ${APP_TIMEZONE:Africa/Nairobi}
+
+logging:
+  level:
+    com.tezza.lending: INFO
